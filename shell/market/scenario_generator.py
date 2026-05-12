@@ -52,7 +52,7 @@ class CarbonElectricityScenarioGenerator:
         for idx in range(self.n_steps):
             day_idx, slot = divmod(idx, int(self.steps_per_day))
             timestamp = start + pd.Timedelta(days=int(day_idx)) + pd.Timedelta(
-                hours=float(slot + 1) * float(self.dt_hours)
+                hours=float(slot) * float(self.dt_hours)
             )
             rows.append(
                 {
@@ -115,4 +115,3 @@ class CarbonElectricityScenarioGenerator:
         out["previous_market_carbon_intensity"] = out["public_carbon_intensity_forecast"].astype(float)
         out["previous_price_cap_hit"] = 0.0
         return out
-
