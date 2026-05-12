@@ -1,0 +1,128 @@
+environment:
+  name: MultiAgentCarbonElectricityEnv
+  action_mode: continuous
+  price_state_mode: none
+  include_previous_market_feedback: true
+  market_coupling_mode: baseline_replacement
+  n_green_direct_agents: 3
+  n_thermal_agents: 4
+  debug_use_actual_as_forecast: false
+
+market_scope:
+  mode: self_contained_agent_market
+  use_shanxi_da_price: false
+  use_shanxi_da_cleared_quantity: false
+  use_external_background_demand: false
+  external_background_demand_mw: 0.0
+  use_shanxi_features: false
+  description: "Market clearing is determined only by thermal generator supply bids, alliance surplus supply bids, and alliance purchase demand bids."
+
+scenario:
+  n_days: 30
+  steps_per_day: 96
+  dt_hours: 0.25
+  use_synthetic_time_index: true
+  start_date: "2025-01-01"
+
+carbon_market:
+  eu_carbon_price_yuan_per_tco2: 700
+  cn_carbon_price_yuan_per_tco2: 60
+  lambda_cbam: 1.0
+
+thermal_agents:
+  - agent_id: thermal_0
+    a: 0.061
+    b: 25.265
+    d: 0.0
+    alpha: 0.0031
+    beta: -0.32
+    delta: 42.0
+    q_min_mw: 0.0
+    q_max_mw: 100.0
+    carbon_quota_omega_tco2_per_mwh: 0.728
+    cn_carbon_price_yuan_per_tco2: 60.0
+    initial_markup_yuan_mwh: 0.0
+
+  - agent_id: thermal_1
+    a: 0.072
+    b: 26.471
+    d: 0.0
+    alpha: 0.0034
+    beta: -0.28
+    delta: 45.0
+    q_min_mw: 0.0
+    q_max_mw: 100.0
+    carbon_quota_omega_tco2_per_mwh: 0.728
+    cn_carbon_price_yuan_per_tco2: 60.0
+    initial_markup_yuan_mwh: 0.0
+
+  - agent_id: thermal_2
+    a: 0.073
+    b: 27.837
+    d: 0.0
+    alpha: 0.0048
+    beta: -0.21
+    delta: 54.0
+    q_min_mw: 0.0
+    q_max_mw: 100.0
+    carbon_quota_omega_tco2_per_mwh: 0.728
+    cn_carbon_price_yuan_per_tco2: 60.0
+    initial_markup_yuan_mwh: 0.0
+
+  - agent_id: thermal_3
+    a: 0.086
+    b: 29.588
+    d: 0.0
+    alpha: 0.0051
+    beta: -0.22
+    delta: 53.0
+    q_min_mw: 0.0
+    q_max_mw: 100.0
+    carbon_quota_omega_tco2_per_mwh: 0.728
+    cn_carbon_price_yuan_per_tco2: 60.0
+    initial_markup_yuan_mwh: 0.0
+
+green_direct_alliances:
+  config_path: shell/configs/multi_agent_green_direct_calibrated.yaml
+  resource_path: data/green_direct_alliance_resources.csv
+  # Current main experiments control variables by using powder_stn for all
+  # alliances and only changing load_scale (0.8, 1.0, 1.2). Other industrial
+  # load interfaces remain available for later sensitivity analysis, but are
+  # not mixed in the default MADDPG training environment.
+
+market:
+  price_min_yuan_mwh: 0.0
+  price_cap_yuan_mwh: 1500.0
+  price_floor_yuan_mwh: 0.0
+  settlement_mode: uniform_price
+  tie_break: pro_rata
+  dt_hours: 0.25
+
+action_space:
+  alliance_price_min_yuan_mwh: 0.0
+  alliance_price_max_yuan_mwh: 1500.0
+  alliance_norm_bins: 5
+  alliance_min_bound_mw: 0.000001
+  thermal_markup_min_yuan_mwh: -20.0
+  thermal_markup_max_yuan_mwh: 300.0
+  thermal_markup_norm_grid: [-1.0, -0.5, 0.0, 0.5, 1.0]
+  thermal_quantity_ratio_norm_grid: [-1.0, -0.5, 0.0, 0.5, 1.0]
+
+reward:
+  use_green_direct_export_net_profit: true
+  use_thermal_profit: true
+  reward_mode: market_policy
+  eu_carbon_price_yuan_per_tco2: 700.0
+  cn_carbon_price_yuan_per_tco2: 60.0
+  lambda_cbam: 1.0
+  market_purchase_markup: 1.0
+  emergency_purchase_markup: 1.2
+  emergency_purchase_premium_yuan_mwh: 100.0
+  allow_load_shedding: false
+  load_adjustment_cost_yuan_mwh: 100.0
+  self_use_ratio_min: 0.60
+  green_power_share_min: 0.30
+  export_ratio_max: 0.20
+  policy_penalty_self_use_yuan: 100000.0
+  policy_penalty_green_share_yuan: 100000.0
+  policy_penalty_export_ratio_yuan: 100000.0

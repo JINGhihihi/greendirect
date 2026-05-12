@@ -1,0 +1,42 @@
+experiment:
+  name: maddpg_carbon_electricity
+  output_dir: Analysis/GreenDirect/MADDPG
+  seed: 0
+
+env:
+  config_path: shell/configs/multi_agent_carbon_electricity.yaml
+  max_episode_steps: 288
+  action_mode: continuous
+
+algo:
+  total_steps: 50000
+  actor_lr: 0.00003
+  critic_lr: 0.0001
+  gamma: 0.95
+  tau: 0.002
+  batch_size: 256
+  buffer_size: 200000
+  learning_starts: 5000
+  train_freq: 1
+  gradient_steps: 1
+  hidden_sizes: [256, 256]
+  grad_clip_norm: 10.0
+
+exploration:
+  noise_type: gaussian
+  noise_start: 0.15
+  noise_end: 0.03
+  noise_decay_steps: 100000
+
+evaluation:
+  enabled: true
+  eval_freq: 10000
+  eval_episodes: 5
+  deterministic: true
+
+reward_normalization:
+  clip: 10.0
+
+logging:
+  smoothing_window: 500
+  reward_scale: 1000.0

@@ -1,0 +1,16 @@
+data_indus_path: D:\研究生\强化学习\capstone-optimal-bidding-main\data_indus
+exists: True
+file_type_counts: {'.mat': 5, '.pdf': 6, '.csv': 3, '.m': 10, '.xlsx': 5, '.md': 2}
+has_python_callable: False
+python_callable_path: None
+has_matlab_main_script: True
+has_typical_load_csv: True
+has_stn_parameter_file: True
+matlab_main_scripts:
+  - data_indus\RTN_Implementation\main_basic_rtn.m
+  - data_indus\RTN_Implementation\rtn_demo.m
+  - data_indus\STN_Implementation\stn_demo.m
+typical_load_csvs:
+  - data_indus\rtn_flexibility_steelmaking.csv
+  - data_indus\stn_flexibility_cement.csv
+  - data_indus\stn_flexibility_steelpowder.csv

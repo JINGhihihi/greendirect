@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "scaling_method": "preserve_marginal_cost_by_load_ratio",
+  "capacity_scaling_mode": "preserve_marginal_cost_by_load_ratio",
+  "market_scope_mode": "self_contained_agent_market",
+  "use_shanxi_da_cleared_quantity": false,
+  "use_shanxi_da_price": false,
+  "demand_reference_quantile": 0.95,
+  "expected_alliance_purchase_demand": 20.700000000000003,
+  "external_background_demand_mw": 0.0,
+  "demand_ref": 20.700000000000003,
+  "current_total_qmax": 400.0,
+  "target_reserve_margin": 1.5,
+  "thermal_capacity_scale": 0.07762500000000001,
+  "scaled_total_qmax": 31.050000000000004,
+  "note": "Self-contained market scale calibration only. q_max and q_min are scaled to alliance market size, while a and alpha are divided by the same scale so marginal cost at a given load ratio stays comparable."
+}

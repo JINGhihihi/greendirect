@@ -1,0 +1,165 @@
+environment:
+  name: MultiAgentGreenDirectEnv
+  market_coupling_mode: baseline_replacement
+  price_state_mode: lagged
+  n_agents: 3
+  debug_use_actual_as_forecast: false
+reward:
+  eu_carbon_price_yuan_per_tco2: 700
+  cn_carbon_price_yuan_per_tco2: 60
+  lambda_cbam: 1.0
+  carbon_quota_omega_tco2_per_mwh: 0.728
+  default_grid_carbon_intensity_tco2_per_mwh: 0.65
+  direct_power_cost_yuan_mwh: 0
+  line_cost_yuan_mwh: 10
+  storage_cycle_cost_yuan_mwh: 100
+  deviation_penalty_yuan_mwh: 0
+  green_premium_yuan_per_ton: 0
+  cbam_enabled: true
+  export_revenue_enabled: true
+  spot_revenue_enabled: true
+  market_purchase_enabled: true
+  market_purchase_markup: 1.0
+  emergency_purchase_markup: 1.2
+  emergency_purchase_premium_yuan_mwh: 100.0
+  allow_load_shedding: false
+  load_adjustment_cost_yuan_mwh: 100.0
+  reward_mode: market_policy
+  use_generator_level_emissions: false
+  track_storage_carbon_origin: true
+  policy_constraint_penalty_enabled: true
+  self_use_ratio_min: 0.60
+  green_power_share_min: 0.30
+  export_ratio_max: 0.20
+  policy_penalty_self_use_yuan: 100000.0
+  policy_penalty_green_share_yuan: 100000.0
+  policy_penalty_export_ratio_yuan: 100000.0
+  self_consumption_shortfall_penalty_yuan_mwh: 1000
+  green_power_share_shortfall_penalty_yuan_mwh: 1000
+  grid_export_excess_penalty_yuan_mwh: 1000
+defaults:
+  line_capacity_mw: 10
+  direct_price_yuan_mwh: 300
+  export_product_price_yuan_per_ton: 5000
+  product_output_ton_per_mwh: 0.2
+  product_base_emission_tco2_per_ton: 2.0
+  product_green_emission_tco2_per_ton: 0.5
+  cbam_certificate_price_yuan_per_tco2: 700
+  green_premium_yuan_per_ton: 0
+  curtail_penalty_yuan_mwh: 30
+  market_purchase_markup: 1.0
+  storage_enabled: false
+  storage_power_mw: 0
+  storage_energy_mwh: 0
+  storage_soc_init_mwh: 0
+  baseline_replacement: true
+  baseline_grid_purchase_mode: full_load
+  max_baseline_load_share: 0.05
+  industry_model_name: data_indus
+  industry_model_path: data_indus
+  industry_price_signal_mode: lagged_market_price
+  # Main MADDPG experiments use one STN industrial load model across alliances
+  # to control variables. Heterogeneous industrial types such as continuous_load,
+  # cement_stn, and steel_rtn remain supported for later sensitivity analysis,
+  # but are not mixed by default because reward and policy differences become
+  # harder to interpret.
+  industry_type: powder_stn
+  industry_backend: auto
+  load_scale: 1.0
+  energy_scale: 1.0
+  production_scale: 1.0
+  re_capacity_scale: 1.0
+  stn_use_milp: false
+  min_self_consumption_ratio: 0.60
+  min_green_power_share: 0.30
+  min_green_power_share_2030: 0.35
+  green_power_share_target_year: 2030
+  max_grid_export_ratio: 0.20
+alliances:
+- alliance_id: alliance_0
+  agent_id: alliance_0
+  industry_type: powder_stn
+  load_scale: 0.8
+  pairs:
+  - - 1
+    - 1
+  - - 5
+    - 1
+  re_ids:
+  - 1
+  - 5
+  load_ids:
+  - 1
+  node_ids:
+  - 1
+  - 5
+  - 101
+  re_node_ids:
+  - 1
+  - 5
+  load_node_ids:
+  - 101
+  storage_enabled: true
+  storage_energy_mwh: 23.452417
+  storage_power_mw: 5.486636
+  storage_soc_init_mwh: 11.7262085
+  baseline_replacement: true
+  baseline_grid_purchase_mode: full_load
+- alliance_id: alliance_1
+  agent_id: alliance_1
+  industry_type: powder_stn
+  load_scale: 1.0
+  pairs:
+  - - 2
+    - 2
+  - - 7
+    - 2
+  re_ids:
+  - 2
+  - 7
+  load_ids:
+  - 2
+  node_ids:
+  - 2
+  - 7
+  - 102
+  re_node_ids:
+  - 2
+  - 7
+  load_node_ids:
+  - 102
+  storage_enabled: true
+  storage_energy_mwh: 36.260771
+  storage_power_mw: 3.508575
+  storage_soc_init_mwh: 18.1303855
+  baseline_replacement: true
+  baseline_grid_purchase_mode: full_load
+- alliance_id: alliance_2
+  agent_id: alliance_2
+  industry_type: powder_stn
+  load_scale: 1.2
+  pairs:
+  - - 4
+    - 3
+  - - 6
+    - 3
+  re_ids:
+  - 4
+  - 6
+  load_ids:
+  - 3
+  node_ids:
+  - 4
+  - 6
+  - 103
+  re_node_ids:
+  - 4
+  - 6
+  load_node_ids:
+  - 103
+  storage_enabled: true
+  storage_energy_mwh: 65.094936
+  storage_power_mw: 4.157678
+  storage_soc_init_mwh: 32.547468
+  baseline_replacement: true
+  baseline_grid_purchase_mode: full_load

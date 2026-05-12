@@ -1,0 +1,336 @@
+{
+  "clearing_price_yuan_mwh": 42.50800000000001,
+  "base_demand_mw": 120.0,
+  "adjusted_demand_mw": 111.0,
+  "total_bid_supply_mw": 211.0,
+  "total_cleared_mw": 111.0,
+  "unserved_energy_mw": 0.0,
+  "cleared_by_agent": {
+    "thermal_0": 100.0,
+    "thermal_1": 11.0
+  },
+  "cleared_by_type": {
+    "thermal": 111.0
+  },
+  "cleared_segments": [
+    {
+      "bid_id": "thermal_0_seg_0",
+      "agent_id": "thermal_0",
+      "agent_type": "thermal",
+      "segment_id": 0,
+      "side": "supply",
+      "original_price_yuan_mwh": 5.685000000000002,
+      "price_yuan_mwh": 5.685000000000002,
+      "quantity_mw": 100.0,
+      "marginal_cost_yuan_mwh": 5.685000000000002,
+      "metadata": {
+        "markup_yuan_mwh": 0.0,
+        "q_rep_mw": 100.0,
+        "marginal_generation_cost": 31.365000000000002,
+        "marginal_carbon_cost": -25.68
+      },
+      "cleared_mw": 100.0,
+      "is_marginal": false
+    },
+    {
+      "bid_id": "thermal_1_seg_0",
+      "agent_id": "thermal_1",
+      "agent_type": "thermal",
+      "segment_id": 0,
+      "side": "supply",
+      "original_price_yuan_mwh": 42.50800000000001,
+      "price_yuan_mwh": 42.50800000000001,
+      "quantity_mw": 100.0,
+      "marginal_cost_yuan_mwh": 42.50800000000001,
+      "metadata": {
+        "markup_yuan_mwh": 0.0,
+        "q_rep_mw": 100.0,
+        "marginal_generation_cost": 38.188,
+        "marginal_carbon_cost": 4.320000000000004
+      },
+      "cleared_mw": 11.0,
+      "is_marginal": true
+    }
+  ],
+  "thermal_profit_by_agent": {
+    "thermal_0": -652.2374999999997,
+    "thermal_1": -2990.6893124999997
+  },
+  "thermal_carbon_cost_by_agent": {
+    "thermal_0": 1064.25,
+    "thermal_1": 3025.894125
+  },
+  "market_carbon_intensity_tco2_per_mwh": 3.1845430180180183,
+  "settlement_mode": "uniform_price",
+  "price_cap_yuan_mwh": 1500.0,
+  "info": {
+    "demand_adjustment": {
+      "base_demand_mw": 120.0,
+      "alliance_baseline_grid_purchase_mw": {
+        "alliance_0": 10.0,
+        "alliance_1": 10.0,
+        "alliance_2": 10.0
+      },
+      "alliance_market_purchase_mw": {
+        "alliance_0": 7.0,
+        "alliance_1": 5.0,
+        "alliance_2": 9.0
+      },
+      "total_alliance_baseline_grid_purchase_mw": 30.0,
+      "total_alliance_market_purchase_mw": 21.0,
+      "base_non_alliance_demand_mw": 90.0,
+      "baseline_replacement_applied": true,
+      "explicit_alliance_demand_bids": true,
+      "total_explicit_demand_bid_mw": 21.0,
+      "demand_at_clearing_price_mw": 111.0,
+      "cleared_market_purchase_mw": 21.0,
+      "explicit_demand_purchase_pool_mw": 21.0,
+      "unserved_demand_mw": 0.0
+    },
+    "alliance_market_info": {
+      "alliance_0": {
+        "settlement_price": 42.50800000000001,
+        "clearing_price_yuan_mwh": 42.50800000000001,
+        "cleared_spot_mw": 0.0,
+        "cleared_spot_mwh": 0.0,
+        "purchase_bid_quantity_mw": 7.0,
+        "buy_price_yuan_mwh": 300.0,
+        "cleared_market_purchase_mw": 7.0,
+        "cleared_market_purchase_mwh": 1.75,
+        "uncleared_market_purchase_mw": 0.0,
+        "emergency_purchase_mw": 0.0,
+        "purchase_bid_cleared_ratio": 1.0,
+        "market_purchase_price": 42.50800000000001,
+        "market_carbon_intensity_tco2_per_mwh": 3.1845430180180183,
+        "cleared_spot_revenue": 0.0,
+        "cleared_market_purchase_cost": 74.38900000000001,
+        "market_purchase_emission_factor": 3.1845430180180183,
+        "market_demand_reduction_mw": 3.0,
+        "net_market_trade_mw": -7.0,
+        "net_market_demand_impact_mw": 3.0,
+        "clearing_price_source": "bid_curve_uniform_price"
+      },
+      "alliance_1": {
+        "settlement_price": 42.50800000000001,
+        "clearing_price_yuan_mwh": 42.50800000000001,
+        "cleared_spot_mw": 0.0,
+        "cleared_spot_mwh": 0.0,
+        "purchase_bid_quantity_mw": 5.0,
+        "buy_price_yuan_mwh": 300.0,
+        "cleared_market_purchase_mw": 5.0,
+        "cleared_market_purchase_mwh": 1.25,
+        "uncleared_market_purchase_mw": 0.0,
+        "emergency_purchase_mw": 0.0,
+        "purchase_bid_cleared_ratio": 1.0,
+        "market_purchase_price": 42.50800000000001,
+        "market_carbon_intensity_tco2_per_mwh": 3.1845430180180183,
+        "cleared_spot_revenue": 0.0,
+        "cleared_market_purchase_cost": 53.13500000000001,
+        "market_purchase_emission_factor": 3.1845430180180183,
+        "market_demand_reduction_mw": 5.0,
+        "net_market_trade_mw": -5.0,
+        "net_market_demand_impact_mw": 5.0,
+        "clearing_price_source": "bid_curve_uniform_price"
+      },
+      "alliance_2": {
+        "settlement_price": 42.50800000000001,
+        "clearing_price_yuan_mwh": 42.50800000000001,
+        "cleared_spot_mw": 0.0,
+        "cleared_spot_mwh": 0.0,
+        "purchase_bid_quantity_mw": 9.0,
+        "buy_price_yuan_mwh": 300.0,
+        "cleared_market_purchase_mw": 9.0,
+        "cleared_market_purchase_mwh": 2.25,
+        "uncleared_market_purchase_mw": 0.0,
+        "emergency_purchase_mw": 0.0,
+        "purchase_bid_cleared_ratio": 1.0,
+        "market_purchase_price": 42.50800000000001,
+        "market_carbon_intensity_tco2_per_mwh": 3.1845430180180183,
+        "cleared_spot_revenue": 0.0,
+        "cleared_market_purchase_cost": 95.64300000000003,
+        "market_purchase_emission_factor": 3.1845430180180183,
+        "market_demand_reduction_mw": 1.0,
+        "net_market_trade_mw": -9.0,
+        "net_market_demand_impact_mw": 1.0,
+        "clearing_price_source": "bid_curve_uniform_price"
+      }
+    },
+    "thermal_agent_info": {
+      "thermal_0": {
+        "cleared_mw": 100.0,
+        "cleared_mwh": 25.0,
+        "generation_cost": 650.6875,
+        "carbon_emission_tco2": 35.9375,
+        "carbon_quota_tco2": 18.2,
+        "carbon_cost": 1064.25,
+        "profit": -652.2374999999997,
+        "bid_price": 5.685000000000002,
+        "revenue": 1062.7000000000003
+      },
+      "thermal_1": {
+        "cleared_mw": 11.0,
+        "cleared_mwh": 2.75,
+        "generation_cost": 81.6921875,
+        "carbon_emission_tco2": 52.43356875,
+        "carbon_quota_tco2": 2.002,
+        "carbon_cost": 3025.894125,
+        "profit": -2990.6893124999997,
+        "bid_price": 42.50800000000001,
+        "revenue": 116.89700000000002
+      }
+    },
+    "bid_curve": [
+      {
+        "bid_id": "thermal_0_seg_0",
+        "agent_id": "thermal_0",
+        "agent_type": "thermal",
+        "segment_id": 0,
+        "side": "supply",
+        "original_price_yuan_mwh": 5.685000000000002,
+        "price_yuan_mwh": 5.685000000000002,
+        "quantity_mw": 100.0,
+        "marginal_cost_yuan_mwh": 5.685000000000002,
+        "metadata": {
+          "markup_yuan_mwh": 0.0,
+          "q_rep_mw": 100.0,
+          "marginal_generation_cost": 31.365000000000002,
+          "marginal_carbon_cost": -25.68
+        },
+        "cleared_mw": 100.0,
+        "is_marginal": false
+      },
+      {
+        "bid_id": "thermal_1_seg_0",
+        "agent_id": "thermal_1",
+        "agent_type": "thermal",
+        "segment_id": 0,
+        "side": "supply",
+        "original_price_yuan_mwh": 42.50800000000001,
+        "price_yuan_mwh": 42.50800000000001,
+        "quantity_mw": 100.0,
+        "marginal_cost_yuan_mwh": 42.50800000000001,
+        "metadata": {
+          "markup_yuan_mwh": 0.0,
+          "q_rep_mw": 100.0,
+          "marginal_generation_cost": 38.188,
+          "marginal_carbon_cost": 4.320000000000004
+        },
+        "cleared_mw": 11.0,
+        "is_marginal": true
+      },
+      {
+        "bid_id": "alliance_0_spot_0",
+        "agent_id": "alliance_0",
+        "agent_type": "green_direct_alliance",
+        "segment_id": 0,
+        "side": "supply",
+        "original_price_yuan_mwh": 100.0,
+        "price_yuan_mwh": 100.0,
+        "quantity_mw": 5.0,
+        "marginal_cost_yuan_mwh": null,
+        "metadata": {
+          "source": "smoke_test"
+        },
+        "cleared_mw": 0.0,
+        "is_marginal": false
+      },
+      {
+        "bid_id": "alliance_1_spot_0",
+        "agent_id": "alliance_1",
+        "agent_type": "green_direct_alliance",
+        "segment_id": 0,
+        "side": "supply",
+        "original_price_yuan_mwh": 120.0,
+        "price_yuan_mwh": 120.0,
+        "quantity_mw": 4.0,
+        "marginal_cost_yuan_mwh": null,
+        "metadata": {
+          "source": "smoke_test"
+        },
+        "cleared_mw": 0.0,
+        "is_marginal": false
+      },
+      {
+        "bid_id": "alliance_2_spot_0",
+        "agent_id": "alliance_2",
+        "agent_type": "green_direct_alliance",
+        "segment_id": 0,
+        "side": "supply",
+        "original_price_yuan_mwh": 150.0,
+        "price_yuan_mwh": 150.0,
+        "quantity_mw": 2.0,
+        "marginal_cost_yuan_mwh": null,
+        "metadata": {
+          "source": "smoke_test"
+        },
+        "cleared_mw": 0.0,
+        "is_marginal": false
+      }
+    ],
+    "demand_curve": [
+      {
+        "bid_id": "alliance_0_purchase_0",
+        "agent_id": "alliance_0",
+        "agent_type": "green_direct_alliance",
+        "segment_id": 0,
+        "side": "demand",
+        "original_price_yuan_mwh": 300.0,
+        "price_yuan_mwh": 300.0,
+        "quantity_mw": 7.0,
+        "marginal_cost_yuan_mwh": null,
+        "metadata": {
+          "source": "smoke_test",
+          "reason": "green_shortage_market_purchase"
+        },
+        "cleared_mw": 7.0,
+        "is_marginal": false
+      },
+      {
+        "bid_id": "alliance_1_purchase_0",
+        "agent_id": "alliance_1",
+        "agent_type": "green_direct_alliance",
+        "segment_id": 0,
+        "side": "demand",
+        "original_price_yuan_mwh": 300.0,
+        "price_yuan_mwh": 300.0,
+        "quantity_mw": 5.0,
+        "marginal_cost_yuan_mwh": null,
+        "metadata": {
+          "source": "smoke_test",
+          "reason": "green_shortage_market_purchase"
+        },
+        "cleared_mw": 5.0,
+        "is_marginal": false
+      },
+      {
+        "bid_id": "alliance_2_purchase_0",
+        "agent_id": "alliance_2",
+        "agent_type": "green_direct_alliance",
+        "segment_id": 0,
+        "side": "demand",
+        "original_price_yuan_mwh": 300.0,
+        "price_yuan_mwh": 300.0,
+        "quantity_mw": 9.0,
+        "marginal_cost_yuan_mwh": null,
+        "metadata": {
+          "source": "smoke_test",
+          "reason": "green_shortage_market_purchase"
+        },
+        "cleared_mw": 9.0,
+        "is_marginal": false
+      }
+    ],
+    "purchased_by_agent": {
+      "alliance_0": 7.0,
+      "alliance_1": 5.0,
+      "alliance_2": 9.0
+    },
+    "clearing_price_source": "bid_curve_uniform_price",
+    "tie_break": "pro_rata",
+    "dt_hours": 0.25,
+    "total_thermal_emission_tco2": 88.37106875,
+    "active_bid_count": 5,
+    "active_demand_bid_count": 3,
+    "shortage": false
+  }
+}

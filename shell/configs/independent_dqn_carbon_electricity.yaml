@@ -1,0 +1,65 @@
+experiment:
+  name: independent_dqn_carbon_electricity
+  output_dir: Analysis/GreenDirect/IndependentDQN
+  seed: 0
+
+env:
+  config_path: shell/configs/multi_agent_carbon_electricity.yaml
+  max_episode_steps: 1344
+
+capacity_scaling:
+  use_scaled_thermal_capacity: true
+  mode: match_alliance_market_size
+  scaling_method: preserve_marginal_cost_by_load_ratio
+  target_reserve_margin: 1.5
+  demand_reference_quantile: 0.95
+
+algo:
+  total_steps: 200000
+  learning_rate: 0.0001
+  thermal_learning_rate: 0.0001
+  alliance_learning_rate: 0.00005
+  gamma: 0.99
+  batch_size: 256
+  buffer_size: 100000
+  learning_starts: 2000
+  target_update_freq: 500
+  train_freq: 4
+  gradient_steps: 1
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 100000
+  hidden_sizes: [256, 256]
+  grad_clip_norm: 10.0
+  per_alpha: 0.6
+  per_beta_start: 0.4
+  per_beta_end: 1.0
+  per_beta_steps: 200000
+
+exploration:
+  boltzmann_fraction: 0.2
+  thermal_temperature_start: 1.0
+  thermal_temperature_end: 0.1
+  alliance_sell_price_noise_sigma: 0.1
+
+logging:
+  log_freq: 100
+  smoothing_window: 500
+  reward_scale: 1000.0
+  reward_unit_label: "Reward (10^3 yuan)"
+
+evaluation:
+  enabled: true
+  eval_freq: 10000
+  eval_episodes: 5
+  eval_start_mode: fixed_last_period
+  deterministic: true
+
+reward_scaling:
+  enabled: true
+  thermal_reward_scale: 1000000.0
+  alliance_reward_scale: 1000.0
+  thermal_clip_low: -50.0
+  thermal_clip_high: 50.0
+  alliance_clip_low: -20.0
+  alliance_clip_high: 20.0

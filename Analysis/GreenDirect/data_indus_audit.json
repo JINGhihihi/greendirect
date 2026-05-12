@@ -1,0 +1,125 @@
+{
+  "data_indus_path": "D:\\研究生\\强化学习\\capstone-optimal-bidding-main\\data_indus",
+  "exists": true,
+  "files": [
+    "data_indus\\dataset_cement.mat",
+    "data_indus\\dataset_steelmaking.mat",
+    "data_indus\\dataset_steelpowder.mat",
+    "data_indus\\RTN-and-STN-model-formulation.pdf",
+    "data_indus\\rtn_flexibility_steelmaking.csv",
+    "data_indus\\RTN_Implementation\\add_param_and_var.m",
+    "data_indus\\RTN_Implementation\\dataset_steelmaking.mat",
+    "data_indus\\RTN_Implementation\\generate_steelmaking_data.m",
+    "data_indus\\RTN_Implementation\\load_parameters_zhang_rtn.xlsx",
+    "data_indus\\RTN_Implementation\\main_basic_rtn.m",
+    "data_indus\\RTN_Implementation\\param_zhang_2017.mat",
+    "data_indus\\RTN_Implementation\\parameter_zhang_rtn.m",
+    "data_indus\\RTN_Implementation\\README.md",
+    "data_indus\\RTN_Implementation\\rt_hrl_lmps.xlsx",
+    "data_indus\\RTN_Implementation\\rtn_demo.m",
+    "data_indus\\RTN_Implementation\\Typical_load_RTN (steelmaking).pdf",
+    "data_indus\\stn_flexibility_cement.csv",
+    "data_indus\\stn_flexibility_steelpowder.csv",
+    "data_indus\\STN_Implementation\\data_generate_cement.m",
+    "data_indus\\STN_Implementation\\data_generate_steelpowder.m",
+    "data_indus\\STN_Implementation\\data_price.m",
+    "data_indus\\STN_Implementation\\load_parameters_Golmo_milp.xlsx",
+    "data_indus\\STN_Implementation\\load_parameters_Lu_milp.xlsx",
+    "data_indus\\STN_Implementation\\README.md",
+    "data_indus\\STN_Implementation\\rt_hrl_lmps.xlsx",
+    "data_indus\\STN_Implementation\\stn_demo.m",
+    "data_indus\\STN_Implementation\\stn_model_milp.m",
+    "data_indus\\STN_Implementation\\Typical_load_RTN (steelmaking).pdf",
+    "data_indus\\STN_Implementation\\typical_load_stn.pdf",
+    "data_indus\\STN_Implementation\\typical_load_stn_cement.pdf",
+    "data_indus\\STN_Implementation\\typical_load_stn_steelpowder.pdf"
+  ],
+  "file_type_counts": {
+    ".mat": 5,
+    ".pdf": 6,
+    ".csv": 3,
+    ".m": 10,
+    ".xlsx": 5,
+    ".md": 2
+  },
+  "has_python_callable": false,
+  "python_callable_path": null,
+  "has_matlab_main_script": true,
+  "matlab_main_scripts": [
+    "data_indus\\RTN_Implementation\\main_basic_rtn.m",
+    "data_indus\\RTN_Implementation\\rtn_demo.m",
+    "data_indus\\STN_Implementation\\stn_demo.m"
+  ],
+  "has_typical_load_csv": true,
+  "typical_load_csvs": [
+    "data_indus\\rtn_flexibility_steelmaking.csv",
+    "data_indus\\stn_flexibility_cement.csv",
+    "data_indus\\stn_flexibility_steelpowder.csv"
+  ],
+  "has_stn_parameter_file": true,
+  "stn_parameter_files": [
+    "data_indus\\STN_Implementation\\data_generate_cement.m",
+    "data_indus\\STN_Implementation\\data_generate_steelpowder.m",
+    "data_indus\\STN_Implementation\\data_price.m",
+    "data_indus\\STN_Implementation\\load_parameters_Golmo_milp.xlsx",
+    "data_indus\\STN_Implementation\\load_parameters_Lu_milp.xlsx",
+    "data_indus\\STN_Implementation\\rt_hrl_lmps.xlsx",
+    "data_indus\\STN_Implementation\\stn_demo.m",
+    "data_indus\\STN_Implementation\\stn_model_milp.m"
+  ],
+  "csv_columns": {
+    "data_indus\\rtn_flexibility_steelmaking.csv": [
+      "Day",
+      "Hour",
+      "P_optimal",
+      "P_max",
+      "P_min"
+    ],
+    "data_indus\\stn_flexibility_cement.csv": [
+      "Day",
+      "Hour",
+      "P_optimal",
+      "P_max",
+      "P_min"
+    ],
+    "data_indus\\stn_flexibility_steelpowder.csv": [
+      "Day",
+      "Hour",
+      "P_optimal",
+      "P_max",
+      "P_min"
+    ]
+  },
+  "mat_variables": {
+    "data_indus\\dataset_cement.mat": [
+      "E_primal_days",
+      "E_primal_days_cv",
+      "E_primal_days_train",
+      "Price_days_cv",
+      "Price_days_train"
+    ],
+    "data_indus\\dataset_steelmaking.mat": [
+      "E_primal_days",
+      "E_primal_days_cv",
+      "E_primal_days_train",
+      "Price_days_cv",
+      "Price_days_train"
+    ],
+    "data_indus\\dataset_steelpowder.mat": [
+      "E_primal_days",
+      "E_primal_days_cv",
+      "E_primal_days_train",
+      "Price_days_cv",
+      "Price_days_train"
+    ],
+    "data_indus\\RTN_Implementation\\dataset_steelmaking.mat": [
+      "E_primal_days_cv",
+      "E_primal_days_train",
+      "Price_days_cv",
+      "Price_days_train"
+    ],
+    "data_indus\\RTN_Implementation\\param_zhang_2017.mat": [
+      "param"
+    ]
+  }
+}

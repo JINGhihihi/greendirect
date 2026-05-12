@@ -1,0 +1,13 @@
+{
+  "env_config_path": "D:\\研究生\\强化学习\\capstone-optimal-bidding-main\\shell\\configs\\multi_agent_carbon_electricity.yaml",
+  "n_samples_per_alliance": 500,
+  "fixed_thermal_policy": "marginal_cost_full_offer",
+  "fixed_other_alliance_policy": "baseline_direct_first",
+  "alliance_ids": [
+    "alliance_0",
+    "alliance_1",
+    "alliance_2"
+  ],
+  "price_min_yuan_mwh": 0.0,
+  "price_max_yuan_mwh": 1500.0
+}
